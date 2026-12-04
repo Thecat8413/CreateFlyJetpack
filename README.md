@@ -1,53 +1,45 @@
-[KOTLIN_FORGE]: https://www.curseforge.com/minecraft/mc-mods/kotlin-for-forge
-[KOTLIN_FABRIC]: https://www.curseforge.com/minecraft/mc-mods/fabric-language-kotlin
-[CREATE_FORGE]: https://www.curseforge.com/minecraft/mc-mods/create
-[CREATE_FABRIC]: https://www.curseforge.com/minecraft/mc-mods/create-fabric
-[ISSUES]: https://github.com/PssbleTrngle/CreateJetpack/issues
-[DOWNLOAD]: https://www.curseforge.com/minecraft/mc-mods/create-jetpack/files
-[CURSEFORGE]: https://www.curseforge.com/minecraft/mc-mods/create-jetpack
-[MODRINTH]: https://modrinth.com/mod/create-jetpack
+# Create Fly Jetpack (Unofficial Port)
 
-# Create Jetpack <!-- modrinth_exclude.start --> <img src="src/main/resources/assets/create_jetpack/icon.png" align="right" height="128" />
+A **Minecraft 26.2 (Fabric)** port and overhaul of **Create Jetpack**, updated to run on **[Create Fly](https://modrinth.com/mod/create-fly)**.
 
-[![Release](https://img.shields.io/github/v/release/PssbleTrngle/CreateJetpack?label=Version&sort=semver)][DOWNLOAD]
-[![Downloads](https://cf.way2muchnoise.eu/full_655608_downloads.svg)][CURSEFORGE]
-[![Version](https://cf.way2muchnoise.eu/versions/655608.svg)][DOWNLOAD]
-[![Issues](https://img.shields.io/github/issues/PssbleTrngle/CreateJetpack?label=Issues)][ISSUES]
-[![Modrinth](https://img.shields.io/modrinth/dt/UbFnAd4l?color=green&logo=modrinth&logoColor=green)][MODRINTH]
-<!-- modrinth_exclude.end -->
+> This project is based on the previous work of **[PssbleTrngle](https://github.com/PssbleTrngle)** on the **[CreateJetpack](https://github.com/PssbleTrngle/CreateJetpack)** repository. The original repository was cloned, its original multi-loader/Kotlin build setup and copyrighted assets were gutted, and the codebase was rewritten in Java and updated to work with **Create Fly** on **Minecraft 26.2**.
 
-[![](https://img.shields.io/badge/FORGE%20%20REQUIRES-1e2a41?labelColor=gray&style=for-the-badge)][KOTLIN_FORGE]
-[![](https://img.shields.io/badge/KOTLIN%20FOR%20FORGE-blue?logo=kotlin&labelColor=gray&style=for-the-badge)][KOTLIN_FORGE]
-[![](https://img.shields.io/badge/CREATE-ae7c38?logo=curseforge&labelColor=gray&style=for-the-badge)][CREATE_FORGE]
+---
 
-[![](https://img.shields.io/badge/FABRIC%20REQUIRES-c6bca5?labelColor=gray&style=for-the-badge)][KOTLIN_FABRIC]
-[![](https://img.shields.io/badge/FABRIC%20LANGUAGE%20KOTLIN-blue?logo=kotlin&labelColor=gray&style=for-the-badge)][KOTLIN_FABRIC]
-[![](https://img.shields.io/badge/CREATE%20FABRIC-ae7c38?logo=curseforge&labelColor=gray&style=for-the-badge)][CREATE_FABRIC]
+## Requirements
 
-Using brass you are able to upgrade your copper backtank to a jetpack, 
-using the pressurized air inside to propel yourself through the air.
+- **Minecraft:** `26.2`
+- **Mod Loader:** Fabric Loader (`>= 0.20.1`)
+- **Java:** `25`
+- **Dependencies:**
+  - [Fabric API](https://modrinth.com/mod/fabric-api) (`0.161.0+26.2`)
+  - [Create Fly](https://modrinth.com/mod/create-fly) (`>= 6.0.9-`)
 
-Inspired by [Simply Jetpacks](https://www.curseforge.com/minecraft/mc-mods/simply-jetpacks-2),
-this jetpack also has a hover mode.
+---
 
-Like the copper backtank, the jetpack does also go in the chest slot, 
-feeds air to items like the extendo-grip and can be enchanted with _Capacity_.
-Just like the backtank it is charged by placing it down and supplying it with rotational force.
+## Features
 
-![Usage](screenshots/usage.png)
+Using brass, you can upgrade your copper backtank to a **Jetpack** (or upgrade to a **Netherite Jetpack**), using the pressurized air inside to propel yourself through the air.
 
-When underwater while sprint-swimming, the jetpack boosts your swimming speed.
-Additionally, the hover-mode prevents you from floating downwards.
+- **Hover Mode:** Inspired by [Simply Jetpacks](https://www.curseforge.com/minecraft/mc-mods/simply-jetpacks-2), the jetpack includes a toggleable hover mode.
+- **Backtank Compatibility:** Equips in the chest slot, feeds pressurized air to items such as the Extendo Grip, and can be enchanted with *Capacity*. Just like the backtank, it is charged by placing it down and supplying rotational force.
+- **Controls** *(configurable in Key Binds)*:
+  - `JUMP` — Fly upwards
+  - `SHIFT` — Fly downwards
+  - `G` — Toggle jetpack engine on/off
+  - `H` — Toggle hover mode on/off
 
-![Underwater Usage](screenshots/underwater.png)
+### Underwater Movement
 
-If a mod similar to [Elytra Slot](https://github.com/illusivesoulworks/elytraslot), 
-which enables equipping an elytra in addition to a chestplate, 
-the jetpack will instead give you firework-like boost while the player is pressing the `UP`-key.
+When underwater while sprint-swimming, the jetpack boosts your swimming speed. Additionally, hover mode prevents you from sinking downwards.
 
-![Elytra Support](screenshots/elytra.png)
+### Elytra Support
 
-Curios Support is possible by adding it via a datapack. Save to following to `data/curios/tags/items/back.json`:
+If a mod that allows equipping an elytra alongside a chestplate (such as [Elytra Slot](https://github.com/illusivesoulworks/elytraslot)) is installed, the jetpack provides a firework-like boost while pressing the `JUMP` key.
+
+### Curios / Back Slot Datapack Support
+
+Support for back-slot mods can be added via a datapack by saving the following to `data/curios/tags/items/back.json`:
 
 ```json
 {
@@ -58,6 +50,19 @@ Curios Support is possible by adding it via a datapack. Save to following to `da
 }
 ```
 
-An example datapack enabling this support can be downloaded [here](curios_support_datapack.zip).
-# CreateFlyJetpack
-# CreateFlyJetpack
+An example datapack enabling this support is included in [curios_support_datapack.zip](curios_support_datapack.zip).
+
+---
+
+## Building
+
+```bash
+./gradlew build
+```
+
+---
+
+## Credits & License
+
+- **Original Author:** [PssbleTrngle](https://github.com/PssbleTrngle) — [CreateJetpack](https://github.com/PssbleTrngle/CreateJetpack)
+- **License:** Everything in this repository is licensed under the **MIT License**. See [LICENSE.md](LICENSE.md) for details.
