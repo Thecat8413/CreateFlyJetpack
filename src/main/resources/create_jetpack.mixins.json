@@ -1,0 +1,15 @@
+{
+  "required": true,
+  "package": "com.possible_triangle.create_jetpack.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ServerGamePacketListenerImplMixin",
+    "RecipeGridHandlerMixin"
+  ],
+  "client": [
+    "client.BacktankRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

@@ -1,107 +1,61 @@
 plugins {
-    id("com.possible-triangle.neoforge")
+    id("net.fabricmc.fabric-loom") version "1.18.4"
+    java
 }
 
-withKotlin()
-
-neoforge {
-    dataGen()
-}
+version = property("mod_version").toString()
+group = property("maven_group").toString()
 
 base {
-    archivesName = "${mod.id.get()}-forge-${mod.version.get()}"
+    archivesName.set("${property("mod_id")}-fabric")
 }
 
 repositories {
-    maven {
-        url = uri("https://maven.blamejared.com/")
+    mavenCentral()
+    maven("https://maven.fabricmc.net/")
+    maven("https://api.modrinth.com/maven") {
         content {
-            includeGroup("mezz.jei")
-        }
-    }
-    maven {
-        url = uri("https://mvn.devos.one/snapshots")
-        content {
-            includeGroup("com.tterrag.registrate")
-        }
-    }
-    maven {
-        url = uri("https://maven.createmod.net")
-        content {
-            includeGroup("com.simibubi.create")
-            includeGroup("net.createmod.ponder")
-            includeGroup("dev.engine-room.flywheel")
-        }
-    }
-    maven {
-        url = uri("https://maven.theillusivec4.top/")
-        content {
-            includeGroup("com.illusivesoulworks.caelus")
-            includeGroup("top.theillusivec4.curios")
-        }
-    }
-    nexus {
-        content {
-            includeGroup("com.possible-triangle")
-        }
-    }
-    maven {
-        url = uri("https://raw.githubusercontent.com/Fuzss/modresources/main/maven/")
-        content {
-            includeGroup("fuzs.forgeconfigapiport")
+            includeGroup("maven.modrinth")
         }
     }
 }
 
 dependencies {
-    modInclude(libs.flightlib.neoforge)
-
-    modImplementation(libs.registrate)
-
-    modImplementation(
-        variantOf(libs.create) {
-            classifier("slim")
-        },
-    ) {
-        isTransitive = false
-    }
-
-    modImplementation(libs.ponder)
-    modCompileOnly(libs.flywheel)
-
-    if (!env.isCI) {
-        modRuntimeOnly(libs.jei)
-
-        // Only here to test jetpack+elytra combination behaviour
-        modImplementation(libs.curios)
-        modRuntimeOnly(libs.caelus)
-        modRuntimeOnly(pack.modrinth.elytra.slot)
-        modRuntimeOnly(pack.modrinth.cold.sweat)
-    }
-
-    modCompileOnly(libs.flightlib.api)
-    modCompileOnly(libs.flightlib.neoforge.api)
+    minecraft("com.mojang:minecraft:${property("minecraft_version")}")
+    implementation("net.fabricmc:fabric-loader:${property("loader_version")}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${property("fabric_version")}")
+    implementation("maven.modrinth:create-fly:${property("create_fly_version")}")
 }
 
-tasks.withType<Jar> {
-    exclude("screenshots")
+java {
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+    withSourcesJar()
 }
 
-upload {
-    maven {
-        nexus()
-    }
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+    options.release.set(25)
+}
 
-    forEach {
-        dependencies {
-            required("create")
-        }
-    }
+tasks.processResources {
+    val props = mapOf(
+        "version" to project.version.toString(),
+        "mod_id" to project.property("mod_id").toString(),
+        "mod_name" to project.property("mod_name").toString(),
+        "minecraft_version" to project.property("minecraft_version").toString(),
+        "loader_version" to project.property("loader_version").toString(),
+    )
+    inputs.properties(props)
 
-    modrinth {
-        syncBodyFromReadme()
+    filesMatching("fabric.mod.json") {
+        expand(props)
     }
 }
 
-enableSonarQube()
-enableSpotless()
+tasks.jar {
+    exclude("screenshots/**")
+    from("LICENSE.md") {
+        rename { "${it}_${base.archivesName.get()}" }
+    }
+}

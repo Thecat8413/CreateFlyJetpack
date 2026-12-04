@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "id": "${mod_id}",
+  "version": "${version}",
+  "name": "${mod_name}",
+  "description": "Upgrade your backtank and utilize the pressurized air to fly",
+  "authors": [
+    "possible_triangle"
+  ],
+  "license": "MIT",
+  "icon": "assets/create_jetpack/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "com.possible_triangle.create_jetpack.CreateJetpackMod"
+    ],
+    "client": [
+      "com.possible_triangle.create_jetpack.client.CreateJetpackClient"
+    ]
+  },
+  "mixins": [
+    "create_jetpack.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": ">=26.2- <26.3-",
+    "java": ">=25",
+    "fabric-api": "*",
+    "create": ">=6.0.9"
+  }
+}

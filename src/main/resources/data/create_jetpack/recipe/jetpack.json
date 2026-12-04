@@ -1,5 +1,5 @@
 {
-  "type": "create_jetpack:copy_components_mechanical_crafting",
+  "type": "create:mechanical_crafting",
   "accept_mirrored": true,
   "category": "misc",
   "pattern": [
@@ -9,26 +9,15 @@
     " C C "
   ],
   "key": {
-    "E": {
-      "item": "minecraft:elytra"
-    },
-    "C": {
-      "item": "create:chute"
-    },
-    "X": {
-      "item": "create:copper_backtank"
-    },
-    "S": {
-      "item": "create:shaft"
-    },
-    "Y": {
-      "item": "create:precision_mechanism"
-    },
-    "P": {
-      "tag": "c:plates/brass"
-    }
+    "E": "minecraft:elytra",
+    "C": "create:chute",
+    "X": "create:copper_backtank",
+    "S": "create:shaft",
+    "Y": "create:precision_mechanism",
+    "P": "#c:plates/brass"
   },
   "result": {
-    "id": "create_jetpack:jetpack"
+    "id": "create_jetpack:jetpack",
+    "count": 1
   }
 }
