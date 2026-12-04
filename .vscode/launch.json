@@ -1,0 +1,71 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "NeoForge Client",
+      "presentation": {
+        "group": "Mod Development - CreateJetpack",
+        "order": 0
+      },
+      "projectName": "CreateJetpack",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@/Users/novarouff/Documents/Syncthing/repos/minecraft-custom-mods/CreateJetpack/build/moddev/clientRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@/Users/novarouff/Documents/Syncthing/repos/minecraft-custom-mods/CreateJetpack/build/moddev/clientRunVmArgs.txt",
+        "-Dfml.modFolders\u003dcreate_jetpack%%/Users/novarouff/Documents/Syncthing/repos/minecraft-custom-mods/CreateJetpack/bin/main"
+      ],
+      "cwd": "${workspaceFolder}/run",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "NeoForge Data",
+      "presentation": {
+        "group": "Mod Development - CreateJetpack",
+        "order": 1
+      },
+      "projectName": "CreateJetpack",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@/Users/novarouff/Documents/Syncthing/repos/minecraft-custom-mods/CreateJetpack/build/moddev/dataRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@/Users/novarouff/Documents/Syncthing/repos/minecraft-custom-mods/CreateJetpack/build/moddev/dataRunVmArgs.txt",
+        "-Dfml.modFolders\u003dcreate_jetpack%%/Users/novarouff/Documents/Syncthing/repos/minecraft-custom-mods/CreateJetpack/bin/main"
+      ],
+      "cwd": "${workspaceFolder}/run/data",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    },
+    {
+      "type": "java",
+      "request": "launch",
+      "name": "NeoForge Server",
+      "presentation": {
+        "group": "Mod Development - CreateJetpack",
+        "order": 2
+      },
+      "projectName": "CreateJetpack",
+      "mainClass": "net.neoforged.devlaunch.Main",
+      "args": [
+        "@/Users/novarouff/Documents/Syncthing/repos/minecraft-custom-mods/CreateJetpack/build/moddev/serverRunProgramArgs.txt"
+      ],
+      "vmArgs": [
+        "@/Users/novarouff/Documents/Syncthing/repos/minecraft-custom-mods/CreateJetpack/build/moddev/serverRunVmArgs.txt",
+        "-Dfml.modFolders\u003dcreate_jetpack%%/Users/novarouff/Documents/Syncthing/repos/minecraft-custom-mods/CreateJetpack/bin/main"
+      ],
+      "cwd": "${workspaceFolder}/run/server",
+      "env": {},
+      "console": "internalConsole",
+      "shortenCommandLine": "none"
+    }
+  ]
+}
